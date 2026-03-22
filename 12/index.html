@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>好朋友</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-pink-100 min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="max-w-md w-full bg-pink-200 rounded-3xl p-8 shadow-lg relative overflow-hidden">
+        <button class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button> 
+        
+        <div class="text-center mb-8">
+            <div class="text-2xl font-bold text-pink-800 mb-2">我们是最好的朋友？</div>
+            <div class="text-sm text-gray-600">43.99.31.108</div>
+        </div>
+        
+        <div class="fixed inset-0 z-0">
+            <video 
+                src="黑白线条.mp4"
+                class="w-full h-full object-cover"
+                autoplay muted loop playsinline>
+            </video>
+        </div>
+        <div class="relative z-10">
+        
+        <div id="question-text" class="text-center text-xl font-medium text-pink-700 mb-10 transition-all duration-300 overflow-visible">
+            我们是不是最好的朋友？
+        </div>
+        
+        <div class="flex justify-center gap-6 mt-12" id="button-container">
+            <button id="agree-btn" class="bg-pink-500 text-white px-8 py-3 rounded-full font-medium hover:bg-pink-600 transition-all duration-300 pulse-animation">
+                是的
+            </button>
+            <button id="disagree-btn" class="bg-blue-500 text-white px-8 py-3 rounded-full font-medium hover:bg-blue-600 transition-all duration-300">
+                不是
+            </button>
+        </div>
+        </div>
+    </div>
+    
+    <script>
+        const agreeBtn = document.getElementById('agree-btn');
+        const disagreeBtn = document.getElementById('disagree-btn');
+        const questionText = document.getElementById('question-text');
+        let agreeScale = 1;
+        let disagreeScale = 1;
+        let opacity = 1;
+        let textScale = 1;
+        let clickCount = 0;
+        let hasClickedDisagree = false;
+        
+        disagreeBtn.addEventListener('click', function() {
+            // 标记用户点击过不同意
+            hasClickedDisagree = true;
+            
+            // 增加点击次数
+            clickCount++;
+            
+            // 根据点击次数显示不同的提示
+            if (clickCount === 1) {
+                alert('真的嘛再给你一次机会');
+            } else if (clickCount === 2) {
+                alert('伤心了，但是再给你一次机会');
+            } else if (clickCount === 3) {
+                alert('好吧你可能点错了');
+            } else if (clickCount === 4) {
+                alert('我真的伤心了');
+            } else if (clickCount === 5) {
+                alert('好吧真的真的真的真的伤心了');
+            }
+            
+            // 增加同意按钮的大小
+            agreeScale += 0.3;
+            agreeBtn.style.transform = `scale(${agreeScale})`;
+            agreeBtn.style.fontSize = `${1 + (agreeScale - 1) * 0.5}rem`;
+            
+            // 减小不同意按钮的大小和透明度
+            disagreeScale -= 0.2;
+            opacity -= 0.15;
+            disagreeBtn.style.transform = `scale(${disagreeScale})`;
+            disagreeBtn.style.opacity = opacity;
+            
+            // 放大问题文本
+            textScale += 0.15;
+            questionText.style.fontSize = `${1.2 + (textScale - 1) * 0.8}rem`;
+            questionText.style.fontWeight = 'bold';
+            questionText.style.whiteSpace = 'nowrap';
+            questionText.style.margin = '0 auto';
+            
+            // 限制最大缩放
+            if (agreeScale >= 2.5) {
+                disagreeBtn.style.display = 'none';
+                agreeBtn.style.width = '90%';
+                agreeBtn.style.height = '80px';
+                agreeBtn.style.fontSize = '1.5rem';
+                agreeBtn.style.marginTop = '20px';
+                questionText.style.fontSize = '2.5rem';
+                questionText.style.fontWeight = 'bold';
+                questionText.style.whiteSpace = 'nowrap';
+                questionText.style.textAlign = 'center';
+                questionText.style.width = '100%';
+                questionText.style.marginBottom = '20px';
+            }
+        });
+        
+        agreeBtn.addEventListener('click', function() {
+            if (hasClickedDisagree) {
+                alert('不喜喜但是原谅你啦');
+            } else {
+                alert('嘻嘻嘻嘻我就知道我们是好朋友！❤️');
+            }
+        });
+    </script>
+</body>
+</html>
